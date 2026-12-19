@@ -28,6 +28,7 @@ export function AuthScreen() {
   }
 
   function validateLocal() {
+    if (username.includes('@')) return t.auth.errorUsernameEmail
     if (!USERNAME_RE.test(username)) return t.auth.errorUsername
     if (password.length < 6) return t.auth.errorPassword
     if (captchaEnabled && !captchaToken) return t.auth.captchaRequired
@@ -84,8 +85,12 @@ export function AuthScreen() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               aria-invalid={!!error}
+              aria-describedby="auth-username-hint"
               className="border-line bg-surface focus:border-brand w-full rounded-2xl border px-4 py-3 text-lg outline-none"
             />
+            <p id="auth-username-hint" className="text-muted mt-1 text-sm">
+              {t.auth.usernameHint}
+            </p>
           </div>
 
           <div>
